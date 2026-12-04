@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!--
+  Dental Sonrisa — Landing page
+  Paleta: azul celeste #4FC3F7 · turquesa #26C6DA · blanco #FFFFFF · gris claro #F5F7FA
+  Tipografía: Poppins (títulos) + Roboto (texto)
+  Sitio 100% estático: CSS y JS embebidos, sin build ni dependencias locales.
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dental Sonrisa — Clínica dental | Odontología integral</title>
+<meta name="description" content="Dental Sonrisa: limpieza, blanqueamiento, ortodoncia invisible, implantes y más. Agenda tu cita hoy y logra la sonrisa que siempre quisiste.">
+<meta name="theme-color" content="#26C6DA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --celeste:#4FC3F7;
+    --turquesa:#26C6DA;
+    --blanco:#FFFFFF;
+    --gris:#F5F7FA;
+    --tinta:#12333F;
+    --tinta-suave:#546B77;
+    --grad:linear-gradient(135deg,var(--celeste),var(--turquesa));
+    --sombra:0 12px 30px rgba(18,51,63,.10);
+    --radio:18px;
+    --ok:#2E9E5B;
+    --error:#C62828;
+    --estrella:#FFB300;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Roboto',Arial,sans-serif;
+    font-size:1rem;line-height:1.65;
+    color:var(--tinta);background:var(--blanco);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:'Poppins',Arial,sans-serif;line-height:1.25;color:var(--tinta)}
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--turquesa)}
+  ul{list-style:none}
+  button{font-family:inherit}
+  :focus-visible{outline:3px solid var(--celeste);outline-offset:2px;border-radius:6px}
+  ::selection{background:var(--celeste);color:#fff}
+  section[id]{scroll-margin-top:86px}
+
+  .container{width:min(1120px,92%);margin-inline:auto}
+  .section{padding:clamp(3.5rem,8vw,6rem) 0}
+  .section--gris{background:var(--gris)}
+  .section-head{max-width:640px;margin:0 auto clamp(2.2rem,5vw,3.2rem);text-align:center}
+  .kicker{
+    display:inline-block;font-family:'Poppins',sans-serif;font-weight:600;
+    font-size:clamp(.78rem,1.6vw,.85rem);letter-spacing:.14em;text-transform:uppercase;
+    color:#0E8CA3;margin-bottom:.6rem;
+  }
+  .section-head h2{font-size:clamp(1.7rem,3.4vw,2.35rem);font-weight:700;margin-bottom:.7rem}
+  .section-head p{color:var(--tinta-suave)}
+
+  /* ---------- Botones ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+    background:var(--grad);color:#fff;text-decoration:none;border:none;cursor:pointer;
+    font-family:'Poppins',sans-serif;font-weight:600;font-size:.98rem;
+    padding:.9rem 1.7rem;border-radius:999px;
+    box-shadow:0 10px 24px rgba(38,198,218,.35);
+    transition:transform .2s ease,box-shadow .2s ease;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(38,198,218,.45)}
+  .btn--claro{background:#fff;color:var(--tinta);box-shadow:0 10px 24px rgba(0,0,0,.22)}
+  .btn svg{width:20px;height:20px;flex:none}
+
+  /* ---------- Header ---------- */
+  .header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
+    border-bottom:1px solid #E7EEF2;
+  }
+  .header__inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:1rem}
+  .logo{display:flex;align-items:center;gap:.65rem;text-decoration:none}
+  .logo__icono{
+    width:42px;height:42px;border-radius:12px;background:var(--grad);
+    display:flex;align-items:center;justify-content:center;flex:none;
+  }
+  .logo__icono svg{width:24px;height:24px;fill:#fff}
+  .logo__texto{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.15rem;color:var(--tinta)}
+  .logo__texto span{color:#0E8CA3}
+  .nav{display:flex;align-items:center;gap:1.7rem}
+  .nav a{
+    text-decoration:none;color:var(--tinta-suave);font-weight:500;font-size:.95rem;
+    transition:color .2s;
+  }
+  .nav a:hover{color:#0E8CA3}
+  .nav .btn{padding:.65rem 1.3rem;font-size:.9rem}
+  .menu-btn{
+    display:none;background:none;border:none;cursor:pointer;width:44px;height:44px;
+    flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  }
+  .menu-btn span{width:24px;height:2.5px;background:var(--tinta);border-radius:2px;transition:transform .25s,opacity .25s}
+  .header--open .menu-btn span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+  .header--open .menu-btn span:nth-child(2){opacity:0}
+  .header--open .menu-btn span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;display:flex;align-items:center;overflow:hidden}
+  .hero__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero__overlay{position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,38,49,.88) 0%,rgba(10,38,49,.62) 48%,rgba(38,198,218,.30) 100%)}
+  .hero__contenido{position:relative;z-index:1;color:#fff;padding:clamp(5.5rem,12vh,8.5rem) 0}
+  .hero__badge{
+    display:inline-flex;align-items:center;gap:.5rem;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);
+    padding:.45rem 1.1rem;border-radius:999px;font-size:.88rem;font-weight:500;
+    backdrop-filter:blur(4px);margin-bottom:1.4rem;
+  }
+  .hero h1{
+    color:#fff;font-size:clamp(2.15rem,5.4vw,3.6rem);font-weight:800;
+    max-width:15ch;margin-bottom:1.1rem;
+  }
+  .hero h1 span{
+    background:linear-gradient(90deg,var(--celeste),var(--turquesa));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero__texto{max-width:46ch;font-size:clamp(1rem,2vw,1.13rem);font-weight:300;color:rgba(255,255,255,.92);margin-bottom:2rem}
+  .hero__acciones{display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:clamp(2.4rem,6vw,3.6rem)}
+  .hero__stats{display:flex;flex-wrap:wrap;gap:clamp(1.4rem,4vw,3rem)}
+  .hero__stats li{border-left:3px solid var(--turquesa);padding-left:.9rem}
+  .hero__stats strong{display:block;font-family:'Poppins',sans-serif;font-size:clamp(1.3rem,3vw,1.7rem);font-weight:700}
+  .hero__stats span{font-size:.85rem;color:rgba(255,255,255,.78)}
+
+  /* ---------- Servicios ---------- */
+  .servicios__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  .servicio{
+    background:#fff;border:1px solid #E7EEF2;border-radius:var(--radio);
+    padding:1.9rem 1.7rem;box-shadow:var(--sombra);
+    transition:transform .25s ease,box-shadow .25s ease;
+  }
+  .servicio:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(18,51,63,.14)}
+  .servicio__icono{
+    width:58px;height:58px;border-radius:16px;background:var(--grad);
+    display:flex;align-items:center;justify-content:center;margin-bottom:1.1rem;
+    color:#fff;
+  }
+  .servicio__icono svg{width:30px;height:30px}
+  .servicio h3{font-size:1.12rem;font-weight:600;margin-bottom:.45rem}
+  .servicio p{color:var(--tinta-suave);font-size:.95rem}
+  .servicios__foto{position:relative;margin-top:2.8rem}
+  .servicios__foto img{width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:var(--radio)}
+  .servicios__sello{
+    position:absolute;right:4%;bottom:-22px;background:#fff;border-radius:16px;
+    padding:1rem 1.5rem;box-shadow:var(--sombra);display:flex;align-items:center;gap:.8rem;
+  }
+  .servicios__sello strong{font-family:'Poppins',sans-serif;font-size:1.25rem;color:#0E8CA3;display:block;line-height:1.1}
+  .servicios__sello span{font-size:.82rem;color:var(--tinta-suave)}
+  .servicios__sello svg{width:34px;height:34px;color:var(--turquesa)}
+
+  /* ---------- Doctor ---------- */
+  .doctor__grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+  .doctor__foto{position:relative;padding-bottom:2rem}
+  .doctor__foto > img{width:100%;aspect-ratio:4/4.5;object-fit:cover;border-radius:22px;box-shadow:var(--sombra)}
+  img.doctor__foto--sec{
+    position:absolute;bottom:0;right:14px;width:46%;aspect-ratio:auto;
+    border:6px solid #fff;border-radius:16px;box-shadow:var(--sombra);
+  }
+  .doctor__texto .kicker{margin-bottom:.4rem}
+  .doctor__texto h2{font-size:clamp(1.6rem,3.2vw,2.2rem);margin-bottom:.3rem}
+  .doctor__rol{color:#0E8CA3;font-weight:500;margin-bottom:1rem}
+  .doctor__texto > p{color:var(--tinta-suave);margin-bottom:1.4rem}
+  .doctor__lista li{display:flex;gap:.7rem;align-items:flex-start;margin-bottom:.7rem}
+  .doctor__lista svg{width:22px;height:22px;flex:none;color:var(--turquesa);margin-top:.15rem}
+  .doctor__lista strong{font-weight:500}
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
+  .chips span{
+    background:rgba(38,198,218,.13);color:#0E7C8C;font-weight:500;font-size:.85rem;
+    padding:.35rem .9rem;border-radius:999px;
+  }
+
+  /* ---------- Antes y después (carrusel) ---------- */
+  .carrusel{position:relative;max-width:900px;margin-inline:auto}
+  .carrusel__ventana{overflow:hidden;border-radius:var(--radio);box-shadow:var(--sombra);background:#fff}
+  .carrusel__track{display:flex;transition:transform .55s cubic-bezier(.4,0,.2,1)}
+  .carrusel__slide{min-width:100%;padding:1.4rem}
+  .par{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .par__img{position:relative}
+  .par__img img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+  .par__tag{
+    position:absolute;top:10px;left:10px;
+    font-family:'Poppins',sans-serif;font-weight:600;font-size:.78rem;
+    padding:.3rem .8rem;border-radius:999px;color:#fff;
+    background:rgba(18,51,63,.72);backdrop-filter:blur(3px);
+  }
+  .par__tag--despues{background:var(--grad)}
+  .par figcaption{grid-column:1/-1;text-align:center;padding-top:.4rem}
+  .par figcaption h3{font-size:1.05rem;font-weight:600}
+  .par figcaption p{color:var(--tinta-suave);font-size:.9rem}
+  .carrusel__btn{
+    position:absolute;top:44%;transform:translateY(-50%);
+    width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;
+    background:#fff;color:var(--tinta);box-shadow:0 6px 18px rgba(18,51,63,.22);
+    font-size:1.25rem;line-height:1;display:flex;align-items:center;justify-content:center;
+    transition:transform .2s,background .2s;z-index:2;
+  }
+  .carrusel__btn:hover{transform:translateY(-50%) scale(1.07);background:var(--gris)}
+  .carrusel__btn--prev{left:-16px}
+  .carrusel__btn--next{right:-16px}
+  .carrusel__dots{display:flex;justify-content:center;gap:.55rem;margin-top:1.3rem}
+  .carrusel__dot{
+    width:10px;height:10px;border-radius:50%;border:none;cursor:pointer;
+    background:#C4D6DF;transition:width .25s,background .25s;padding:0;
+  }
+  .carrusel__dot.activo{width:26px;border-radius:999px;background:var(--grad)}
+
+  /* ---------- Testimonios ---------- */
+  .testimonios__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  .testimonio{
+    background:#fff;border-radius:var(--radio);padding:1.8rem;
+    box-shadow:var(--sombra);border:1px solid #E7EEF2;
+    display:flex;flex-direction:column;
+  }
+  .estrellas{display:flex;gap:.25rem;margin-bottom:.9rem}
+  .estrellas svg{width:19px;height:19px;fill:var(--estrella)}
+  .testimonio blockquote{color:var(--tinta-suave);font-size:.95rem;flex:1;margin-bottom:1.3rem}
+  .persona{display:flex;align-items:center;gap:.8rem}
+  .persona img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+  .persona strong{font-family:'Poppins',sans-serif;font-size:.95rem;display:block;line-height:1.3}
+  .persona span{font-size:.8rem;color:var(--tinta-suave)}
+
+  /* ---------- Contacto ---------- */
+  .contacto__grid{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(1.6rem,4vw,3rem);align-items:stretch}
+  .contacto__info{
+    background:var(--grad);border-radius:22px;color:#fff;padding:clamp(1.8rem,4vw,2.4rem);
+    display:flex;flex-direction:column;justify-content:center;gap:1.4rem;
+  }
+  .contacto__info h3{color:#fff;font-size:1.35rem;margin-bottom:.3rem}
+  .contacto__info > p{font-weight:300;font-size:.95rem;color:rgba(255,255,255,.92)}
+  .contacto__item{display:flex;gap:.9rem;align-items:flex-start}
+  .contacto__item svg{width:22px;height:22px;flex:none;margin-top:.2rem}
+  .contacto__item strong{display:block;font-size:.92rem}
+  .contacto__item a,.contacto__item span{color:rgba(255,255,255,.94);font-size:.92rem;text-decoration:none}
+  .contacto__item a:hover{text-decoration:underline}
+  .form-card{background:#fff;border-radius:22px;padding:clamp(1.8rem,4vw,2.4rem);box-shadow:var(--sombra);border:1px solid #E7EEF2}
+  .form-card h3{font-size:1.3rem;margin-bottom:.3rem}
+  .form-card > p{color:var(--tinta-suave);font-size:.93rem;margin-bottom:1.5rem}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 1.1rem}
+  .campo{display:flex;flex-direction:column;gap:.35rem;margin-bottom:1.05rem}
+  .campo label{font-weight:500;font-size:.9rem}
+  .campo input,.campo select,.campo textarea{
+    font-family:'Roboto',sans-serif;font-size:1rem;color:var(--tinta);
+    padding:.8rem 1rem;border:1.5px solid #DCE6EC;border-radius:12px;background:#fff;
+    transition:border-color .2s,box-shadow .2s;width:100%;
+  }
+  .campo textarea{resize:vertical;min-height:110px}
+  .campo input:focus,.campo select:focus,.campo textarea:focus{
+    outline:none;border-color:var(--celeste);box-shadow:0 0 0 4px rgba(79,195,247,.18);
+  }
+  .campo .error{display:none;color:var(--error);font-size:.8rem}
+  .campo--error input,.campo--error select,.campo--error textarea{border-color:var(--error)}
+  .campo--error .error{display:block}
+  .form-ok{
+    display:flex;align-items:center;gap:.7rem;margin-top:1rem;
+    background:#E8F7EE;border:1px solid #BFE8CF;color:var(--ok);
+    border-radius:12px;padding:.9rem 1.1rem;font-size:.92rem;font-weight:500;
+  }
+  .form-ok svg{width:22px;height:22px;flex:none}
+
+  /* ---------- FAQ ---------- */
+  .faq{max-width:760px;margin-inline:auto}
+  .faq__item{background:#fff;border:1px solid #E3EDF2;border-radius:14px;margin-bottom:.9rem;overflow:hidden;transition:box-shadow .25s}
+  .faq__item:hover{box-shadow:var(--sombra)}
+  .faq__pregunta{
+    width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    background:none;border:none;cursor:pointer;text-align:left;
+    padding:1.15rem 1.3rem;font-family:'Poppins',sans-serif;font-weight:500;
+    font-size:1rem;color:var(--tinta);
+  }
+  .faq__icono{flex:none;transition:transform .3s ease;color:#0E8CA3}
+  .faq__icono svg{width:20px;height:20px;display:block}
+  .faq--abierto .faq__icono{transform:rotate(180deg)}
+  .faq__panel{max-height:0;overflow:hidden;transition:max-height .35s ease}
+  .faq__panel p{padding:0 1.3rem 1.25rem;color:var(--tinta-suave);font-size:.95rem}
+
+  /* ---------- Footer ---------- */
+  .footer{background:#0E2833;color:#B9CBD4;padding:clamp(3rem,7vw,4.5rem) 0 0}
+  .footer__grid{display:grid;grid-template-columns:1.3fr 1fr 1fr .8fr;gap:2.2rem}
+  .footer h4{color:#fff;font-size:.95rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.1rem}
+  .footer .logo__texto{color:#fff}
+  .footer__claim{font-size:.92rem;font-weight:300;margin-top:.9rem;max-width:32ch}
+  .footer__horarios div{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dashed rgba(255,255,255,.14);font-size:.9rem}
+  .footer__horarios dt{color:#fff}
+  .footer ul li{margin-bottom:.55rem;font-size:.92rem}
+  .footer a{color:#B9CBD4;text-decoration:none}
+  .footer a:hover{color:var(--celeste)}
+  .footer__bottom{
+    margin-top:2.6rem;padding:1.2rem 0;border-top:1px solid rgba(255,255,255,.12);
+    display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;font-size:.82rem;
+  }
+
+  /* ---------- Botón flotante WhatsApp ---------- */
+  .wa-float{
+    position:fixed;right:18px;bottom:18px;z-index:60;
+    width:58px;height:58px;border-radius:50%;
+    background:#25D366;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 22px rgba(37,211,102,.45);
+    transition:transform .2s ease;animation:wa-pulso 2.6s infinite;
+  }
+  .wa-float:hover{transform:scale(1.09)}
+  .wa-float svg{width:31px;height:31px;fill:#fff}
+  @keyframes wa-pulso{
+    0%{box-shadow:0 0 0 0 rgba(37,211,102,.45)}
+    70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}
+    100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}
+  }
+
+  /* ---------- Animación fade-in al scroll ----------
+     Vía moderna: animation-timeline: view() (Chrome 115+, Edge 115+).
+     Fallback: IntersectionObserver añade .js-visible (ver JS al final). */
+  .reveal{opacity:0;transform:translateY(26px)}
+  .reveal.js-visible{opacity:1;transform:none;transition:opacity .7s ease,transform .7s ease}
+  @supports (animation-timeline:view()){
+    .reveal{
+      animation:reveal-up linear both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 55%;
+    }
+  }
+  @keyframes reveal-up{
+    from{opacity:.05;transform:translateY(26px)}
+    to{opacity:1;transform:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{animation:none!important;opacity:1!important;transform:none!important;transition:none!important}
+    .wa-float{animation:none}
+    .carrusel__track{transition:none}
+  }
+  noscript .reveal, .no-js .reveal{opacity:1;transform:none}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:960px){
+    .servicios__grid,.testimonios__grid{grid-template-columns:repeat(2,1fr)}
+    .doctor__grid,.contacto__grid{grid-template-columns:1fr}
+    .footer__grid{grid-template-columns:1fr 1fr}
+    .doctor__foto{max-width:440px}
+  }
+  @media (max-width:900px){
+    .menu-btn{display:flex}
+    .nav{
+      position:absolute;top:72px;left:0;right:0;
+      background:#fff;flex-direction:column;align-items:stretch;gap:0;
+      padding:.6rem 4% 1.2rem;border-bottom:1px solid #E7EEF2;
+      box-shadow:0 18px 30px rgba(18,51,63,.12);
+      display:none;
+    }
+    .header--open .nav{display:flex}
+    .nav a{padding:.85rem .2rem;border-bottom:1px solid #EFF4F7}
+    .nav .btn{margin-top:1rem;justify-content:center}
+  }
+  @media (max-width:640px){
+    .servicios__grid,.testimonios__grid,.form-grid{grid-template-columns:1fr}
+    .footer__grid{grid-template-columns:1fr}
+    .servicios__sello{position:static;margin:1.2rem 4% 0 0;transform:none;justify-content:flex-start}
+    .servicios__foto img{aspect-ratio:16/10}
+    .carrusel__btn--prev{left:8px}
+    .carrusel__btn--next{right:8px}
+    .carrusel__slide{padding:1rem}
+    .par{gap:.6rem}
+    .par__tag{font-size:.7rem;padding:.25rem .6rem}
+    img.doctor__foto--sec{width:44%;right:8px}
+    .hero__acciones .btn{width:100%}
+    .wa-float{right:14px;bottom:14px}
+  }
+</style>
+</head>
+<body>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+
+<!-- ================= HEADER ================= -->
+<header class="header" id="inicio">
+  <div class="container header__inner">
+    <a class="logo" href="#inicio" aria-label="Dental Sonrisa — inicio">
+      <span class="logo__icono" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 3.6c-1.9 0-2.6 1.1-4.4 1.1C5.5 4.7 4.4 5.9 4.4 7.9c0 3.9 1.6 5.8 2.5 9.1.3 1.3 2.2 1.4 2.6.1.5-1.7.8-4.2 2.5-4.2s2 2.5 2.5 4.2c.4 1.3 2.3 1.2 2.6-.1.9-3.3 2.5-5.2 2.5-9.1 0-2-1.1-3.2-3.2-3.2-1.8 0-2.5-1.1-4.4-1.1z"/></svg>
+      </span>
+      <span class="logo__texto">Dental <span>Sonrisa</span></span>
+    </a>
+    <nav class="nav" aria-label="Navegación principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#doctor">Doctor</a>
+      <a href="#resultados">Resultados</a>
+      <a href="#testimonios">Testimonios</a>
+      <a href="#contacto" class="btn">Agenda tu cita</a>
+    </nav>
+    <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" aria-label="Presentación">
+  <img class="hero__bg"
+       src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1920&q=80"
+       alt="Consultorio moderno y luminoso de la clínica Dental Sonrisa" fetchpriority="high">
+  <div class="hero__overlay" aria-hidden="true"></div>
+  <div class="container hero__contenido">
+    <span class="hero__badge reveal">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 3.6c-1.9 0-2.6 1.1-4.4 1.1C5.5 4.7 4.4 5.9 4.4 7.9c0 3.9 1.6 5.8 2.5 9.1.3 1.3 2.2 1.4 2.6.1.5-1.7.8-4.2 2.5-4.2s2 2.5 2.5 4.2c.4 1.3 2.3 1.2 2.6-.1.9-3.3 2.5-5.2 2.5-9.1 0-2-1.1-3.2-3.2-3.2-1.8 0-2.5-1.1-4.4-1.1z"/></svg>
+      Odontología integral para toda la familia
+    </span>
+    <h1 class="reveal">Sonrisas sanas que inspiran <span>confianza</span></h1>
+    <p class="hero__texto reveal">
+      En Dental Sonrisa combinamos tecnología de vanguardia, materiales de primera calidad y un trato
+      cálido para que cada visita sea una experiencia tranquila. Tu sonrisa está en buenas manos.
+    </p>
+    <div class="hero__acciones reveal">
+      <a href="#contacto" class="btn">
+        Agenda tu cita
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="#servicios" class="btn btn--claro">Ver servicios</a>
+    </div>
+    <ul class="hero__stats reveal">
+      <li><strong>+12 años</strong><span>de experiencia clínica</span></li>
+      <li><strong>+8,500</strong><span>sonrisas tratadas</span></li>
+      <li><strong>4.9 / 5</strong><span>calificación de pacientes</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= SERVICIOS ================= -->
+<section class="section" id="servicios">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Nuestros servicios</span>
+      <h2>Tratamientos para cada etapa de tu sonrisa</h2>
+      <p>Desde la prevención hasta la estética dental avanzada: planes de tratamiento claros, precios transparentes y resultados que se ven y se sienten.</p>
+    </div>
+    <div class="servicios__grid">
+      <article class="servicio reveal">
+        <div class="servicio__icono" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5l1.6 4.1 4.1 1.6-4.1 1.6L12 15.9l-1.6-4.1-4.1-1.6 4.1-1.6z"/><path d="M18.6 14.8l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/><path d="M5.6 15.6l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4L3.6 18l1.4-.6z"/></svg>
+        </div>
+        <h3>Limpieza y prevención</h3>
+        <p>Profilaxis profesional, detección temprana de caries y plan de cuidado personalizado para evitar problemas antes de que aparezcan.</p>
+      </article>
+      <article class="servicio reveal">
+        <div class="servicio__icono" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9.8c-1.5 0-2.1.9-3.6.9-1.6 0-2.5 1-2.5 2.5 0 3.2 1.3 4.8 2.1 7.5.3 1.1 1.8 1.2 2.1.1.4-1.4.7-3.5 1.9-3.5s1.5 2.1 1.9 3.5c.3 1.1 1.8 1 2.1-.1.8-2.7 2.1-4.3 2.1-7.5 0-1.5-.9-2.5-2.5-2.5-1.5 0-2.1-.9-3.6-.9z"/><path d="M12 3v2.2M7.8 4.4l1 1.5M16.2 4.4l-1 1.5M5 7.6l1.6.7M19 7.6l-1.6.7"/></svg>
+        </div>
+        <h3>Blanqueamiento dental</h3>
+        <p>Aclaración segura en consultorio que reduce hasta varios tonos en una sola sesión, protegiendo el esmalte y sin sensibilidad prolongada.</p>
+      </article>
+      <article class="servicio reveal">
+        <div class="servicio__icono" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8.8c-1.5 0-2.1.9-3.6.9-1.6 0-2.5 1-2.5 2.5 0 3.2 1.3 4.8 2.1 7.5.3 1.1 1.8 1.2 2.1.1.4-1.4.7-3.5 1.9-3.5s1.5 2.1 1.9 3.5c.3 1.1 1.8 1 2.1-.1.8-2.7 2.1-4.3 2.1-7.5 0-1.5-.9-2.5-2.5-2.5-1.5 0-2.1-.9-3.6-.9z"/><rect x="9.6" y="12.4" width="4.8" height="4" rx="1"/><path d="M3 14.4h6.6M14.4 14.4H21"/></svg>
+        </div>
+        <h3>Ortodoncia invisible</h3>
+        <p>Alineadores transparentes y brackets estéticos que corrigen la posición de tus dientes de forma discreta, cómoda y con seguimiento digital.</p>
+      </article>
+      <article class="servicio reveal">
+        <div class="servicio__icono" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.4 4.2h7.2l-1 3.4H9.4z"/><path d="M9.4 7.6h5.2M9.9 10.2h4.2M10.4 12.8h3.2M10.8 15.4h2.4M9.4 7.6l1.5 12.4M14.6 7.6l-1.5 12.4"/></svg>
+        </div>
+        <h3>Implantes dentales</h3>
+        <p>Reemplazo de dientes perdidos con implantes de titanio guiados por computadora: función masticatoria completa y apariencia natural.</p>
+      </article>
+      <article class="servicio reveal">
+        <div class="servicio__icono" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8.8c-1.5 0-2.1.9-3.6.9-1.6 0-2.5 1-2.5 2.5 0 3.2 1.3 4.8 2.1 7.5.3 1.1 1.8 1.2 2.1.1.4-1.4.7-3.5 1.9-3.5s1.5 2.1 1.9 3.5c.3 1.1 1.8 1 2.1-.1.8-2.7 2.1-4.3 2.1-7.5 0-1.5-.9-2.5-2.5-2.5-1.5 0-2.1-.9-3.6-.9z"/><path d="M12 11.5v3.6M12 15.1l-1.7 3M12 15.1l1.7 3"/></svg>
+        </div>
+        <h3>Endodoncia</h3>
+        <p>Tratamientos de conducto con anestesia efectiva y instrumental rotatorio de alta precisión: salvamos tu diente y eliminamos el dolor.</p>
+      </article>
+      <article class="servicio reveal">
+        <div class="servicio__icono" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 8.4c-1.3 0-1.8.8-3.1.8-1.4 0-2.2.9-2.2 2.2 0 2.8 1.1 4.2 1.8 6.6.3 1 1.6 1 1.9.1.3-1.2.6-3 1.6-3s1.3 1.8 1.6 3c.3.9 1.6.9 1.9-.1.7-2.4 1.8-3.8 1.8-6.6 0-1.3-.8-2.2-2.2-2.2-1.3 0-1.8-.8-3.1-.8z"/><path d="M17.6 3.9c.8-.8 2.1-.8 2.9 0 .8.8.8 2.1 0 2.9l-2.9 2.8-2.9-2.8c-.8-.8-.8-2.1 0-2.9.8-.8 2.1-.8 2.9 0z"/></svg>
+        </div>
+        <h3>Odontopediatría</h3>
+        <p>Primera consulta sin miedo: atención amigable para niños, selladores de fosas y flúor para que crezcan sin caries y sin trauma dental.</p>
+      </article>
+    </div>
+    <figure class="servicios__foto reveal">
+      <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1400&q=80"
+           alt="Dentista atendiendo a una paciente en la silla dental" loading="lazy">
+      <figcaption class="servicios__sello">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l1.7 4.5L18 10.2l-4.3 1.7L12 16.4l-1.7-4.5L6 10.2l4.3-1.7z"/></svg>
+        <div><strong>+8,500</strong><span>sonrisas felices desde 2013</span></div>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= SOBRE EL DOCTOR ================= -->
+<section class="section section--gris" id="doctor">
+  <div class="container doctor__grid">
+    <div class="doctor__foto reveal">
+      <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=900&h=1013&q=80"
+           alt="Retrato profesional del Dr. Molina, director de la clínica Dental Sonrisa" loading="lazy">
+      <img class="doctor__foto--sec"
+           src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=700&q=80"
+           alt="El doctor revisando radiografías panorámicas" loading="lazy">
+    </div>
+    <div class="doctor__texto reveal">
+      <span class="kicker">Sobre el doctor</span>
+      <h2>Dr. Andrés Molina</h2>
+      <p class="doctor__rol">Director clínico · Odólogo dental y estomatólogo</p>
+      <p>
+        Con más de una década de práctica, el Dr. Molina ha dedicado su carrera a que ir al dentista
+        deje de ser una experiencia temida. Su filosofía es simple: explicar cada paso, tratar con
+        mínima intervención y usar tecnología digital para diagnósticos precisos y tratamientos cortos.
+      </p>
+      <ul class="doctor__lista">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+          <span><strong>+12 años de experiencia</strong> en odontología general y estética dental.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+          <span><strong>Especialidad en implantología oral</strong> y rehabilitación con coronas libres de metal.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+          <span><strong>Certificación internacional en ortodoncia</strong> con alineadores transparentes.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+          <span><strong>Formación continua</strong> en odontología digital: escaneo intraoral y radiología 3D.</span>
+        </li>
+      </ul>
+      <div class="chips">
+        <span>Implantología</span><span>Ortodoncia invisible</span><span>Estética dental</span><span>Odontología digital</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ANTES Y DESPUÉS ================= -->
+<section class="section" id="resultados">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Antes y después</span>
+      <h2>Resultados reales, sonrisas transformadas</h2>
+      <p>Desliza entre los casos para ver el antes y el después de nuestros tratamientos de estética dental.</p>
+    </div>
+    <div class="carrusel reveal">
+      <div class="carrusel__ventana">
+        <div class="carrusel__track" id="carruselTrack">
+          <div class="carrusel__slide">
+            <figure class="par">
+              <div class="par__img">
+                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=800&h=600&q=80"
+                     alt="Sonrisa de la paciente antes del tratamiento" loading="lazy">
+                <span class="par__tag">Antes</span>
+              </div>
+              <div class="par__img">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&h=600&q=80"
+                     alt="Sonrisa de la paciente después del blanqueamiento" loading="lazy">
+                <span class="par__tag par__tag--despues">Después</span>
+              </div>
+              <figcaption>
+                <h3>Caso 1 · Blanqueamiento profesional</h3>
+                <p>Una sesión de 60 minutos: 4 tonos más luminoso sin sensibilidad.</p>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="carrusel__slide">
+            <figure class="par">
+              <div class="par__img">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&h=600&q=80"
+                     alt="Sonrisa del paciente antes de la alineación" loading="lazy">
+                <span class="par__tag">Antes</span>
+              </div>
+              <div class="par__img">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&h=600&q=80"
+                     alt="Sonrisa del paciente después de la ortodoncia" loading="lazy">
+                <span class="par__tag par__tag--despues">Después</span>
+              </div>
+              <figcaption>
+                <h3>Caso 2 · Ortodoncia con alineadores</h3>
+                <p>10 meses de tratamiento con alineadores transparentes y controles mensuales.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+      <button class="carrusel__btn carrusel__btn--prev" id="carPrev" aria-label="Caso anterior">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <button class="carrusel__btn carrusel__btn--next" id="carNext" aria-label="Caso siguiente">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+      <div class="carrusel__dots" id="carDots" role="tablist" aria-label="Seleccionar caso"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIOS ================= -->
+<section class="section section--gris" id="testimonios">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Testimonios</span>
+      <h2>Lo que dicen nuestros pacientes</h2>
+      <p>La confianza se construye visitando a visitante. Estas son algunas de las historias detrás de nuestras 5 estrellas.</p>
+    </div>
+    <div class="testimonios__grid">
+      <article class="testimonio reveal">
+        <div class="estrellas" role="img" aria-label="Calificación: 5 de 5 estrellas">
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2l-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2l-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2l-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2l-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2l-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+        </div>
+        <blockquote>“Tengo pánico al dentista y aquí me sentí en confianza desde la primera cita. Mi ortodoncia terminó antes de lo previsto y el trato fue impecable de principio a fin.”</blockquote>
+        <div class="persona">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&crop=faces&w=160&h=160&q=80" alt="Avatar de Mariana G." loading="lazy">
+          <div><strong>Mariana G.</strong><span>Ortodoncia invisible · paciente desde 2023</span></div>
+        </div>
+      </article>
+      <article class="testimonio reveal">
+        <div class="estrellas" role="img" aria-label="Calificación: 5 de 5 estrellas">
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2l-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2l-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2l-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2l-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2l-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+        </div>
+        <blockquote>“Perdí una muela en un accidente y pensé que nada volvería a ser igual. El implante quedó perfecto: como de verdad. Volví a masticar y a sonreír sin miedo.”</blockquote>
+        <div class="persona">
+          <img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?auto=format&fit=crop&crop=faces&w=160&h=160&q=80" alt="Avatar de Carlos P." loading="lazy">
+          <div><strong>Carlos P.</strong><span>Implante dental · paciente desde 2024</span></div>
+        </div>
+      </article>
+      <article class="testimonio reveal">
+        <div class="estrellas" role="img" aria-label="Calificación: 5 de 5 estrellas">
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2l-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2l-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2l-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2l-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2l-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+        </div>
+        <blockquote>“Me blanquearon los dientes antes de mi boda y el resultado superó lo que esperaba. Cero sensibilidad, precio justo y hasta me dieron tips para mantenerlo.”</blockquote>
+        <div class="persona">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&crop=faces&w=160&h=160&q=80" alt="Avatar de Lucía F." loading="lazy">
+          <div><strong>Lucía F.</strong><span>Blanqueamiento · paciente desde 2024</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACTO ================= -->
+<section class="section" id="contacto">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Contacto</span>
+      <h2>Agenda tu cita hoy mismo</h2>
+      <p>Déjanos tus datos y te contactamos en menos de 24 horas para agendar tu primera valoración.</p>
+    </div>
+    <div class="contacto__grid">
+      <aside class="contacto__info reveal">
+        <div>
+          <h3>Visítanos</h3>
+          <p>Estamos en una zona de fácil acceso, con estacionamiento gratuito para pacientes.</p>
+        </div>
+        <div class="contacto__item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.4-7-11a7 7 0 0114 0c0 5.6-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <div><strong>Dirección</strong><span>Av. Paseo de la Reforma 123, Piso 4,<br>Col. Juárez, Ciudad de México</span></div>
+        </div>
+        <div class="contacto__item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 2 .7 2.9a2 2 0 01-.5 2.1L8 10a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.5c.9.3 1.9.6 2.9.7a2 2 0 011.7 2z"/></svg>
+          <div><strong>Teléfono y WhatsApp</strong><a href="tel:+525512345678">+52 55 1234 5678</a></div>
+        </div>
+        <div class="contacto__item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          <div><strong>Correo</strong><a href="mailto:contacto@dentalsonrisa.mx">contacto@dentalsonrisa.mx</a></div>
+        </div>
+        <div class="contacto__item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          <div><strong>Horarios</strong><span>Lun a Vie: 9:00 – 19:00 h · Sáb: 9:00 – 14:00 h</span></div>
+        </div>
+      </aside>
+      <div class="form-card reveal">
+        <h3>Formulario de contacto</h3>
+        <p>Todos los campos marcados son necesarios para agilizar tu agenda.</p>
+        <form id="formContacto" novalidate>
+          <div class="form-grid">
+            <div class="campo">
+              <label for="fNombre">Nombre completo *</label>
+              <input type="text" id="fNombre" name="nombre" placeholder="Ej. Ana Torres" autocomplete="name">
+              <small class="error" role="alert"></small>
+            </div>
+            <div class="campo">
+              <label for="fEmail">Correo electrónico *</label>
+              <input type="email" id="fEmail" name="email" placeholder="nombre@correo.com" autocomplete="email">
+              <small class="error" role="alert"></small>
+            </div>
+            <div class="campo">
+              <label for="fTelefono">Teléfono / WhatsApp *</label>
+              <input type="tel" id="fTelefono" name="telefono" placeholder="+52 55 0000 0000" autocomplete="tel">
+              <small class="error" role="alert"></small>
+            </div>
+            <div class="campo">
+              <label for="fTratamiento">Tratamiento de interés *</label>
+              <select id="fTratamiento" name="tratamiento">
+                <option value="" selected>Selecciona una opción…</option>
+                <option>Valoración general</option>
+                <option>Limpieza y prevención</option>
+                <option>Blanqueamiento dental</option>
+                <option>Ortodoncia invisible</option>
+                <option>Implantes dentales</option>
+                <option>Endodoncia</option>
+                <option>Odontopediatría</option>
+              </select>
+              <small class="error" role="alert"></small>
+            </div>
+          </div>
+          <div class="campo">
+            <label for="fMensaje">Mensaje *</label>
+            <textarea id="fMensaje" name="mensaje" placeholder="Cuéntanos brevemente tu caso o el horario que te conviene…"></textarea>
+            <small class="error" role="alert"></small>
+          </div>
+          <button type="submit" class="btn">
+            Enviar solicitud de cita
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>
+          </button>
+          <div class="form-ok" id="formOk" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            ¡Gracias! Tu solicitud fue registrada. Te contactaremos en menos de 24 horas.
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PREGUNTAS FRECUENTES ================= -->
+<section class="section section--gris" id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Preguntas frecuentes</span>
+      <h2>Resolvemos tus dudas antes de tu visita</h2>
+    </div>
+    <div class="faq reveal">
+      <div class="faq__item">
+        <button class="faq__pregunta" aria-expanded="false" aria-controls="faq-p1">
+          ¿Duele ir al dentista?
+          <span class="faq__icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq__panel" id="faq-p1" role="region">
+          <p>No. Trabajamos con anestesia local de última generación y técnicas de mínima intervención. La mayoría de nuestros pacientes describe las visitas como cómodas y relajadas; además, puedes pedirnos pausas en cualquier momento del procedimiento.</p>
+        </div>
+      </div>
+      <div class="faq__item">
+        <button class="faq__pregunta" aria-expanded="false" aria-controls="faq-p2">
+          ¿Cada cuánto tiempo debo hacerme una limpieza dental?
+          <span class="faq__icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq__panel" id="faq-p2" role="region">
+          <p>Lo recomendable es una limpieza profesional cada 6 meses. Si tienes antecedentes de gingivitis, brackets o prótesis, tu higienista puede sugerirte intervalos más cortos para mantener tus encías en óptimo estado.</p>
+        </div>
+      </div>
+      <div class="faq__item">
+        <button class="faq__pregunta" aria-expanded="false" aria-controls="faq-p3">
+          ¿El blanqueamiento daña el esmalte de los dientes?
+          <span class="faq__icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq__panel" id="faq-p3" role="region">
+          <p>No cuando se realiza bajo supervisión profesional. Usamos geles con concentraciones controladas y protectores de esmalte y encía. El blanqueamiento casero sin supervisión sí puede causar sensibilidad y erosión, por eso siempre valoramos tu boca antes de iniciarlo.</p>
+        </div>
+      </div>
+      <div class="faq__item">
+        <button class="faq__pregunta" aria-expanded="false" aria-controls="faq-p4">
+          ¿Cuánto dura un implante dental y qué mantenimiento necesita?
+          <span class="faq__icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq__panel" id="faq-p4" role="region">
+          <p>El proceso completo (valoración, colocación y corona definitiva) toma entre 3 y 6 meses. Con una buena higiene y revisiones semestrales, un implante puede durar toda la vida: es la solución más duradera para reemplazar un diente.</p>
+        </div>
+      </div>
+      <div class="faq__item">
+        <button class="faq__pregunta" aria-expanded="false" aria-controls="faq-p5">
+          ¿Atienden urgencias dentales?
+          <span class="faq__icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq__panel" id="faq-p5" role="region">
+          <p>Sí. Reservamos espacios diarios para urgencias: dolor agudo, fracturas, dientes avulsionados o inflamación. Llámanos o escríbenos por WhatsApp y te daremos el primer hueco disponible, el mismo día en la mayoría de los casos.</p>
+        </div>
+      </div>
+      <div class="faq__item">
+        <button class="faq__pregunta" aria-expanded="false" aria-controls="faq-p6">
+          ¿Qué formas de pago aceptan? ¿Manejan planes a meses?
+          <span class="faq__icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq__panel" id="faq-p6" role="region">
+          <p>Aceptamos efectivo, tarjetas de débito y crédito, transferencias y pagos por WhatsApp. En tratamientos integrales (ortodoncia, implantes) ofrecemos planes de pago en mensualidades sin intereses, que revisamos contigo en tu valoración.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <a class="logo" href="#inicio" aria-label="Dental Sonrisa — inicio">
+          <span class="logo__icono" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3.6c-1.9 0-2.6 1.1-4.4 1.1C5.5 4.7 4.4 5.9 4.4 7.9c0 3.9 1.6 5.8 2.5 9.1.3 1.3 2.2 1.4 2.6.1.5-1.7.8-4.2 2.5-4.2s2 2.5 2.5 4.2c.4 1.3 2.3 1.2 2.6-.1.9-3.3 2.5-5.2 2.5-9.1 0-2-1.1-3.2-3.2-3.2-1.8 0-2.5-1.1-4.4-1.1z"/></svg>
+          </span>
+          <span class="logo__texto">Dental <span>Sonrisa</span></span>
+        </a>
+        <p class="footer__claim">Odontología moderna, honesta y humana. Cuidamos tu sonrisa como si fuera la nuestra, desde 2013.</p>
+      </div>
+      <div>
+        <h4>Horarios</h4>
+        <dl class="footer__horarios">
+          <div><dt>Lunes a viernes</dt><dd>9:00 – 19:00 h</dd></div>
+          <div><dt>Sábado</dt><dd>9:00 – 14:00 h</dd></div>
+          <div><dt>Domingo</dt><dd>Cerrado</dd></div>
+          <div><dt>Urgencias</dt><dd>WhatsApp 24/7</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li>Av. Paseo de la Reforma 123, Piso 4,<br>Col. Juárez, CDMX</li>
+          <li><a href="tel:+525512345678">+52 55 1234 5678</a></li>
+          <li><a href="mailto:contacto@dentalsonrisa.mx">contacto@dentalsonrisa.mx</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Enlaces</h4>
+        <ul>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#doctor">El doctor</a></li>
+          <li><a href="#resultados">Antes y después</a></li>
+          <li><a href="#faq">Preguntas frecuentes</a></li>
+          <li><a href="#contacto">Agenda tu cita</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span id="anio">2026</span> Dental Sonrisa. Todos los derechos reservados.</span>
+      <span>Hecho con estándares accesibles y cariño por tu sonrisa.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= WHATSAPP FLOTANTE ================= -->
+<a class="wa-float" target="_blank" rel="noopener"
+   href="https://wa.me/5215512345678?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20una%20cita%20en%20Dental%20Sonrisa.%20%C2%BFQu%C3%A9%20horarios%20tienen%20disponibles%3F"
+   aria-label="Escríbenos por WhatsApp: Hola, me gustaría agendar una cita en Dental Sonrisa">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+<script>
+(function () {
+  'use strict';
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+
+  /* ---------- Menú móvil ---------- */
+  const header = $('.header');
+  const menuBtn = $('.menu-btn');
+  menuBtn.addEventListener('click', () => {
+    const abierto = header.classList.toggle('header--open');
+    menuBtn.setAttribute('aria-expanded', String(abierto));
+    menuBtn.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
+  });
+  $$('.nav a').forEach(a => a.addEventListener('click', () => {
+    header.classList.remove('header--open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }));
+
+  /* ---------- Fade-in al scroll ----------
+     Vía moderna: animation-timeline: view() (CSS puro, se activa con @supports).
+     Fallback JS: IntersectionObserver añade .js-visible cuando el elemento entra al viewport. */
+  const reduceMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const soportaViewTimeline = window.CSS && CSS.supports && CSS.supports('animation-timeline', 'view()');
+  const elementosReveal = $$('.reveal');
+
+  if (reduceMovimiento) {
+    elementosReveal.forEach(el => el.classList.add('js-visible'));
+  } else if (!soportaViewTimeline && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('js-visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    elementosReveal.forEach(el => io.observe(el));
+  }
+
+  /* ---------- Carrusel antes / después ---------- */
+  const track = $('#carruselTrack');
+  const slides = $$('.carrusel__slide');
+  const dotsWrap = $('#carDots');
+  let indice = 0;
+  let temporizador = null;
+  const total = slides.length;
+
+  slides.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'carrusel__dot';
+    dot.setAttribute('aria-label', 'Ir al caso ' + (i + 1));
+    dot.addEventListener('click', () => { ir(i); detenerAuto(); });
+    dotsWrap.appendChild(dot);
+  });
+  const dots = $$('.carrusel__dot', dotsWrap);
+
+  function ir(i) {
+    indice = (i + total) % total;
+    track.style.transform = 'translateX(-' + (indice * 100) + '%)';
+    dots.forEach((d, k) => d.classList.toggle('activo', k === indice));
+  }
+  function iniciarAuto() {
+    detenerAuto();
+    temporizador = setInterval(() => ir(indice + 1), 6000);
+  }
+  function detenerAuto() {
+    if (temporizador) { clearInterval(temporizador); temporizador = null; }
+  }
+
+  $('#carPrev').addEventListener('click', () => { ir(indice - 1); detenerAuto(); });
+  $('#carNext').addEventListener('click', () => { ir(indice + 1); detenerAuto(); });
+  const carrusel = $('.carrusel');
+  carrusel.addEventListener('mouseenter', detenerAuto);
+  carrusel.addEventListener('mouseleave', iniciarAuto);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { detenerAuto(); } else { iniciarAuto(); }
+  });
+  ir(0);
+  iniciarAuto();
+
+  /* ---------- Acordeón de preguntas frecuentes ---------- */
+  const items = $$('.faq__item');
+  items.forEach(item => {
+    const btn = $('.faq__pregunta', item);
+    const panel = $('.faq__panel', item);
+    btn.addEventListener('click', () => {
+      const estabaAbierto = item.classList.contains('faq--abierto');
+      items.forEach(otro => {
+        otro.classList.remove('faq--abierto');
+        $('.faq__pregunta', otro).setAttribute('aria-expanded', 'false');
+        $('.faq__panel', otro).style.maxHeight = '';
+      });
+      if (!estabaAbierto) {
+        item.classList.add('faq--abierto');
+        btn.setAttribute('aria-expanded', 'true');
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* ---------- Formulario de contacto con validación ---------- */
+  const form = $('#formContacto');
+  const okMsg = $('#formOk');
+  const campos = {
+    nombre: {
+      el: $('#fNombre'),
+      esValido: v => v.trim().length >= 3,
+      mensaje: 'Escribe tu nombre completo (mínimo 3 caracteres).'
+    },
+    email: {
+      el: $('#fEmail'),
+      esValido: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
+      mensaje: 'Ingresa un correo válido, p. ej. nombre@correo.com.'
+    },
+    telefono: {
+      el: $('#fTelefono'),
+      esValido: v => /^[+\d][\d\s\-()]{7,17}$/.test(v.trim()),
+      mensaje: 'Ingresa un teléfono válido (de 8 a 15 dígitos).'
+    },
+    tratamiento: {
+      el: $('#fTratamiento'),
+      esValido: v => v !== '',
+      mensaje: 'Selecciona un tratamiento de interés.'
+    },
+    mensaje: {
+      el: $('#fMensaje'),
+      esValido: v => v.trim().length >= 10,
+      mensaje: 'Cuéntanos brevemente tu caso (mínimo 10 caracteres).'
+    }
+  };
+
+  function validar(campo) {
+    const ok = campo.esValido(campo.el.value);
+    const envoltorio = campo.el.closest('.campo');
+    envoltorio.classList.toggle('campo--error', !ok);
+    $('.error', envoltorio).textContent = ok ? '' : campo.mensaje;
+    return ok;
+  }
+
+  Object.values(campos).forEach(campo => {
+    campo.el.addEventListener('blur', () => validar(campo));
+    campo.el.addEventListener('input', () => {
+      const envoltorio = campo.el.closest('.campo');
+      if (envoltorio.classList.contains('campo--error')) validar(campo);
+    });
+  });
+
+  form.addEventListener('submit', evento => {
+    evento.preventDefault();
+    const resultados = Object.values(campos).map(validar);
+    if (resultados.includes(false)) {
+      const primero = $('.campo--error input, .campo--error select, .campo--error textarea', form);
+      if (primero) primero.focus();
+      return;
+    }
+    okMsg.hidden = false;
+    form.reset();
+    Object.values(campos).forEach(campo => campo.el.closest('.campo').classList.remove('campo--error'));
+    okMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    window.setTimeout(() => { okMsg.hidden = true; }, 9000);
+  });
+
+  /* ---------- Año dinámico ---------- */
+  $('#anio').textContent = String(new Date().getFullYear());
+})();
+</script>
+
+<!-- =====================================================================
+  DEPLOY — Publicar este sitio en https://vercel.com/drop
+  ---------------------------------------------------------------------
+  1. Empaqueta o localiza la carpeta "dental-sonrisa" (contiene este
+     index.html en su raíz; también sirve el archivo dental-sonrisa.zip).
+  2. Abre https://vercel.com/drop en tu navegador (no requiere cuenta
+     para probar; para conservar el proyecto, inicia sesión).
+  3. Arrastra y suelta la carpeta (o el ZIP) en la zona de subida de la
+     página. También puedes subirlo desde la app de Vercel en el móvil.
+  4. Vercel detecta que es un sitio estático (index.html en la raíz),
+     NO requiere configuración de build ni dependencias, y en segundos
+     genera una URL pública tipo https://dental-sonrisa-XXXX.vercel.app.
+  5. (Opcional) Crea una cuenta para conservar el despliegue y añadir
+     tu dominio propio: Dashboard → proyecto → Settings → Domains.
+
+  Notas técnicas: sitio 100% estático (HTML + CSS + JS embebidos en un
+  solo archivo). Los recursos externos son CDN: Google Fonts (Poppins y
+  Roboto) e imágenes de Unsplash; todo lo demás funciona sin conexión.
+====================================================================== -->
+</body>
+</html>
