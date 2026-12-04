@@ -56,6 +56,7 @@ dental-sonrisa/
 ├── preview-testimonios.jpg # Vista previa - Testimonios
 ├── preview-contacto.jpg  # Vista previa - Formulario + info
 ├── preview-full.jpg      # Página completa
+├── LICENSE               # MIT License
 └── README.md
 ```
 
